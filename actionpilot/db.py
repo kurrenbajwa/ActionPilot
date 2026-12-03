@@ -5,7 +5,14 @@ from datetime import datetime, timezone
 DB_PATH = Path(__file__).resolve().parent.parent / "actionpilot.db"
 
 def connect():
-    conn = sqlite3.connect(DB_PATH)
+    import streamlit as st
+
+    if "workspace_dir" in st.session_state:
+        db_path = Path(st.session_state.workspace_dir.name) / "actionpilot.db"
+    else:
+        db_path = DB_PATH
+
+    conn = sqlite3.connect(db_path)
     conn.row_factory = sqlite3.Row
     return conn
 
