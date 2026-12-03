@@ -32,13 +32,17 @@ st.markdown("""
 
 with st.sidebar:
     st.header("Settings")
-    default_key = os.getenv("OPENAI_API_KEY", "")
+    api_key = os.getenv("OPENAI_API_KEY", "")
     try:
-        default_key = st.secrets.get("OPENAI_API_KEY", default_key)
+        api_key = st.secrets.get("OPENAI_API_KEY", api_key)
     except Exception:
         pass
-    api_key = st.text_input("OpenAI API key", type="password",
-        value=default_key, help="Used only for this app session. Set OPENAI_API_KEY in your environment or Streamlit secrets.")
+
+    if api_key:
+        st.success("AI assistant connected")
+    else:
+        api_key = st.text_input("OpenAI API key", type="password")
+
     model = st.selectbox("Model", ["gpt-4o-mini", "gpt-4.1-mini"], index=0)
     st.divider()
     st.subheader("What ActionPilot can do")
