@@ -4,6 +4,13 @@ from actionpilot.agent import ActionPilot
 from actionpilot.db import init_db
 
 st.set_page_config(page_title="ActionPilot", page_icon="🧭", layout="wide")
+import tempfile
+from pathlib import Path
+
+if "workspace_dir" not in st.session_state:
+    st.session_state.workspace_dir = tempfile.TemporaryDirectory()
+
+workspace = Path(st.session_state.workspace_dir.name)
 init_db()
 
 st.markdown("""
